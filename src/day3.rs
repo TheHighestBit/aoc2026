@@ -17,11 +17,10 @@ pub fn part1(input: &str) -> i64 {
 
     for (x1, y1) in trees.iter() {
         for (x2, y2) in trees.iter() {
-            if x1 == x2 && y2 > y1 {
-                if trees.contains(&(x1 + y2 - y1, *y1)) && trees.contains(&(x1 + y2 - y1, *y2)) {
+            if x1 == x2 && y2 > y1
+                && trees.contains(&(x1 + y2 - y1, *y1)) && trees.contains(&(x1 + y2 - y1, *y2)) {
                     res += 1;
                 }
-            }
         }
     }
 

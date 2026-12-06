@@ -13,11 +13,13 @@ fn instructions(line: &str) -> usize {
 
             while j < line.len() {
                 if bytes[j] != b'?' {
-                    if found.is_none() {
+                    if let Some(seen) = found {
+                        if seen != bytes[j] {
+                            broken = true;
+                            break 'outer;
+                        }
+                    } else {
                         found = Some(bytes[j]);
-                    } else if bytes[j] != found.unwrap() {
-                        broken = true;
-                        break 'outer;
                     }
                 }
 
