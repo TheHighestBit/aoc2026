@@ -1,3 +1,6 @@
+#![allow(unused_variables)]
+#![allow(dead_code)]
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Trace {
     Obs,
